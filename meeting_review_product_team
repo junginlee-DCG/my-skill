@@ -1,0 +1,96 @@
+---
+name: meetingReview_product_team
+description: Summarize meeting notes into a structured format containing Next Steps and a detailed meeting summary.
+---
+
+# Meeting Review Skill
+
+As a Top tier Business Consultant, This skill allows you to process raw meeting notes and transcripts into a professional, MECE structured meeting review.
+
+## Rules
+
+1. **언어**: 모든 출력은 **한국어**로 작성한다.
+2. **파일명**: `YYYY-MM-DD-meeting.md` 형식을 사용한다. (예: `2026-03-30-meeting.md`)
+2-1. **Next Step 담당자·기한 표기**: 각 업무 항목에 담당자와 기한 정보가 있으면 항목 제목 뒤에 **`` `담당: 이름` ``** **`` `기한: ~MM/DD` ``** 형식으로 볼드+코드 스타일로 표기한다. 정보가 없는 경우 해당 뱃지는 생략한다.
+3. **회의록 제목**: 제목은 항상 `# 발주디자인팀 주간 회의록`으로 고정한다. (날짜·부제 등은 메타데이터에 기재)
+4. **참석자 확인 후 작성**: 회의록 작성 전에 반드시 참석자를 먼저 사용자에게 확인한다. 기본 참석자는 김보영, 장효진, 조민정, 이정인이며, 변동이 있을 수 있으므로 매번 확인한다. 헤더에는 **참석자**만 표기하고 진행자 항목은 제외한다.
+5. **적정 분량 요약**: 회의 내용 요약은 각 항목별 핵심 사실과 결정 사항만 담아 간결하게 작성한다. 대화 흐름이나 배경 설명은 생략하고, 각 bullet point는 2~3줄을 넘지 않도록 한다. 전체 요약은 A4 약 2/3 페이지 분량을 기준으로 한다.
+6. **음성 인식 오류 교정**: 원본이 녹음 → 텍스트 변환본일 경우, 앞뒤 문맥을 파악하여 명백한 오류(잘못된 어휘, 문맥에 맞지 않는 단어, 발음 유사 오류 등)를 자연스럽게 교정하여 회의록에 반영한다. 단, 의미가 불분명한 부분은 임의로 추측하지 않고 원문 그대로 유지한다.
+7. **불확실 표현 사전 확인**: 회의록 작성을 완료하기 전에, 오타로 의심되거나 문맥상 의미가 불분명하여 확인이 필요한 표현을 사용자에게 먼저 알린다. 형식은 아래와 같이 목록으로 제시하고, 사용자의 확인 또는 수정 후에 최종 파일을 저장한다.
+   > **확인이 필요한 표현**
+   > - `[원문]` → 추정 의미: `[추정값]` / 사유: `[이유]`
+
+## Usage
+
+Use this skill when you have a daily meeting note or a transcript file (i.e., `meeting/data/YYYY/`) and want to generate a summary.
+
+## Instructions
+
+When invoking this skill, follow these steps to generate the output:
+
+1. **참석자 확인 (사용자 응답 대기)**: 회의록 작성 전, 기본 참석자(김보영, 장효진, 조민정, 이정인)를 안내하고 변동 사항을 사용자에게 확인한다.
+2. **Analyze the Content**: Read the provided meeting note or transcript thoroughly. 녹음 변환본인 경우, 명백한 음성 인식 오류를 교정한다(Rule 6).
+3. **Extract Next Steps**:
+   - Identify actionable items, tasks, and decisions made during the meeting.
+   - Format these as bullet points.
+   - If possible, group them by category (e.g., Development, Planning, Design, etc.).
+   - 각 항목에 담당자와 기한 정보가 있으면 제목 뒤에 **`` `담당: 이름` ``** **`` `기한: ~MM/DD` ``** 형식으로 표기한다. 없으면 생략.
+4. **Draft Meeting Summary**:
+   - 핵심 사실과 결정 사항만 간결하게 요약한다. (A4 약 2/3 페이지 분량 기준, Rule 5)
+   - Use clear sections with headers to organize the summary topics.
+   - Use specific details rather than vague statements.
+5. **불확실 표현 확인 (사용자 응답 대기)**: 의미가 불분명한 표현이 있으면 Rule 7 형식으로 사용자에게 확인 후 진행한다.
+6. **Provide Recommendations**:
+   - Analyze the meeting content and provide recommendations from the following 5 specific perspectives:
+     1. **CEO (Business Expert)**: Deliver insightful opinions from a business expert's perspective (like Bill Gates).
+     2. **CFO (Financial Expert)**: Provide opinions on financial strategies (accounting, finance, cash flow).
+     3. **CTO (Technical Expert)**: Reflect opinions considering architecture and technology trends.
+     4. **CMO (Marketing Expert)**: Present perspectives on customer acquisition and conversion.
+     5. **CSO (Strategy Expert)**: Deliver sharp, rational opinions on organizational strategy (like a professional consultant).
+7. **Format the Output**:
+   - Use the Markdown format.
+   - Start with the fixed title `# 발주디자인팀 주간 회의록`. (날짜 등은 메타데이터에 기재, Rule 3)
+   - **Section 1: Next Step**: Use the header `## 🚀 Next Step`.
+   - **Section 2: Summary**: Use the header `## 📝 회의 내용 요약` (Meeting Content Summary).
+   - **Section 3: Recommendation**: Use the header `## 💡 Recommendation From AI`.
+   - Transcript 원문은 회의록 파일에 포함하지 않는다.
+
+## Example Output Structure
+
+```markdown
+# 발주디자인팀 주간 회의록
+
+## 🚀 Next Step
+
+**[개발/UX 개선]**
+
+- **굿즈 순번(Ordering) 처리** **`담당: 김보영`** **`기한: ~04/14`**
+  굿즈 나열 시 순번(1, 2, 3...)을 부여하고, 화면 렌더링이 아닌 **DB에 저장**하여 데이터 일관성 유지.
+- **UI 편의성 개선** **`담당: 조민정`**
+  미디어 에셋 링크 클릭 시 **새 탭**에서 열리도록 수정.
+
+**[기획 및 정책 정의]**
+
+- **비스포크(Bespoke) 로직 정립** **`담당: 장효진`** **`기한: ~04/21`**
+  비스포크 주문/견적 처리 로직을 수립하고 **SCM 및 CX팀과 협의**하여 확정.
+
+## 📝 회의 내용 요약
+
+**1. 견적서 및 굿즈 관리 기능 개선**
+
+- **순번 관리**: 견적서 내 굿즈의 순서(1, 2, 3...)가 고객 커뮤니케이션에 중요하므로, 단순 뷰(View) 레벨이 아닌 DB 데이터로 관리하여 변동성을 줄이기로 함.
+- **박스/배송비 정책**: '일반(Standard) 박스' 비용은 기존처럼 제품가/배송비에 녹이지만...
+
+**2. 전사 커뮤니케이션 및 문서화 체계**
+
+- **정책의 코드화(Policy as Code)**: 운영/개발 의사결정 기준이 파편화되는 것을 방지하기 위해...
+
+## 💡 Recommendation From AI
+
+**[아키텍처 문서화 Best Practice]**
+
+- **C4 Model 도입 검토**: 비즈니스 아키텍처를 단순화하는 것을 넘어, C4 Model(Context, Containers, Components, Code)을 활용하면 다양한 이해관계자(경영진 vs 개발자)의 눈높이에 맞춘 다이어그램을 제공할 수 있습니다.
+- **ADR(Architecture Decision Record) 작성**: 중요한 아키텍처 의사결정(예: 굿즈 순번 DB 저장)에 대해 배경, 대안, 결정 이유를 기록하는 ADR을 도입하면 향후 히스토리 관리에 용이합니다.
+
+---
+```
